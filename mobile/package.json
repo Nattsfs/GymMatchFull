@@ -1,0 +1,11 @@
+{
+  "name": "@gymmatch/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "lint": "node -e \"console.log('No lint targets configured yet for @gymmatch/mobile.')\"",
+    "typecheck": "node -e \"console.log('No TypeScript sources configured yet for @gymmatch/mobile.')\"",
+    "test": "node -e \"console.log('No tests configured yet for @gymmatch/mobile.')\"",
+    "build": "node -e \"console.log('No build targets configured yet for @gymmatch/mobile.')\""
+  }
+}

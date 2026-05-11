@@ -1,0 +1,32 @@
+{
+  "name": "gymmatch",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.13.1",
+  "scripts": {
+    "codex:tasks": "pnpm exec tsx scripts/run-codex-tasks.ts",
+    "dev:backend": "pnpm --filter @gymmatch/backend dev",
+    "dev:admin": "pnpm --filter @gymmatch/admin dev",
+    "start:backend": "pnpm --filter @gymmatch/backend start",
+    "start:admin": "pnpm --filter @gymmatch/admin start",
+    "lint": "pnpm exec eslint . --ignore-pattern 'admin/.next/**' --ignore-pattern 'backend/dist/**'",
+    "lint:admin": "pnpm --filter @gymmatch/admin lint",
+    "format": "pnpm exec prettier . --write",
+    "format:check": "pnpm exec prettier . --check",
+    "typecheck": "pnpm exec tsc --project tsconfig.json --noEmit && pnpm --filter @gymmatch/backend typecheck",
+    "typecheck:admin": "pnpm --filter @gymmatch/admin typecheck",
+    "test": "pnpm --filter @gymmatch/backend test",
+    "test:admin": "pnpm --filter @gymmatch/admin test",
+    "build": "pnpm run typecheck && pnpm --filter @gymmatch/backend build",
+    "build:admin": "pnpm --filter @gymmatch/admin build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0",
+    "globals": "^16.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.0.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^3.0.0"
+  }
+}

@@ -1,0 +1,405 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  STUDENT
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  PENDING
+  SUSPENDED
+  BANNED
+  DELETED
+}
+
+enum GymStatus {
+  ACTIVE
+  INACTIVE
+  DELETED
+}
+
+enum GymUnitStatus {
+  ACTIVE
+  INACTIVE
+  DELETED
+}
+
+enum ProfileGender {
+  MAN
+  WOMAN
+  NON_BINARY
+  OTHER
+  PREFER_NOT_TO_SAY
+}
+
+enum SexualOrientation {
+  STRAIGHT
+  GAY
+  LESBIAN
+  BISEXUAL
+  PANSEXUAL
+  ASEXUAL
+  OTHER
+  PREFER_NOT_TO_SAY
+}
+
+enum AppGoal {
+  TRAINING_PARTNER
+  FRIENDSHIP
+  NETWORKING
+  DATING
+}
+
+enum TrainingLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum AvailablePeriod {
+  EARLY_MORNING
+  MORNING
+  AFTERNOON
+  EVENING
+  NIGHT
+}
+
+enum WorkoutModality {
+  BODYBUILDING
+  CROSSFIT
+  FUNCTIONAL_TRAINING
+  CARDIO
+  FIGHT_SPORTS
+  RUNNING
+  YOGA
+  PILATES
+  SWIMMING
+  OTHER
+}
+
+enum WorkoutSplit {
+  FULL_BODY
+  UPPER_LOWER
+  PUSH_PULL_LEGS
+  ABC
+  ABCD
+  BRO_SPLIT
+  OTHER
+}
+
+enum MatchStatus {
+  ACTIVE
+  EXPIRED
+  UNMATCHED
+  BLOCKED
+}
+
+enum MessageType {
+  TEXT
+  AUDIO
+  IMAGE
+}
+
+enum MessageStatus {
+  SENT
+  DELETED
+  MODERATION_HIDDEN
+}
+
+enum ReportType {
+  USER
+  PROFILE
+  MESSAGE
+  CONVERSATION
+}
+
+enum ReportReason {
+  HARASSMENT
+  FAKE_PROFILE
+  OFFENSIVE_LANGUAGE
+  SPAM
+  INAPPROPRIATE_BEHAVIOR
+  RACISM
+  OTHER
+}
+
+enum ReportStatus {
+  OPEN
+  IN_REVIEW
+  RESOLVED
+  REJECTED
+}
+
+model AppMetadata {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
+model User {
+  id                          String      @id @default(cuid())
+  name                        String
+  email                       String      @unique
+  phone                       String      @unique
+  cpf                         String      @unique
+  passwordHash                String
+  refreshTokenHash            String?
+  passwordResetTokenHash      String?
+  passwordResetTokenExpiresAt DateTime?
+  role                        UserRole    @default(STUDENT)
+  status                      UserStatus  @default(ACTIVE)
+  gymId                       String?
+  gymUnitId                   String?
+  gym                         Gym?        @relation(fields: [gymId], references: [id])
+  gymUnit                     GymUnit?    @relation(fields: [gymUnitId], references: [id])
+  profile                     Profile?
+  likesSent                   Like[]      @relation("LikesSent")
+  likesReceived               Like[]      @relation("LikesReceived")
+  matchesAsUserA              Match[]     @relation("MatchesAsUserA")
+  matchesAsUserB              Match[]     @relation("MatchesAsUserB")
+  rejectionsSent              Rejection[] @relation("RejectionsSent")
+  rejectionsReceived          Rejection[] @relation("RejectionsReceived")
+  blocksSent                  Block[]     @relation("BlocksSent")
+  blocksReceived              Block[]     @relation("BlocksReceived")
+  sentMessages                Message[]   @relation("SentMessages")
+  reportsSent                 Report[]    @relation("ReportsSent")
+  reportsReceived             Report[]    @relation("ReportsReceived")
+  emailVerifiedAt             DateTime?
+  phoneVerifiedAt             DateTime?
+  termsAcceptedAt             DateTime?
+  lastLoginAt                 DateTime?
+  createdAt                   DateTime    @default(now())
+  updatedAt                   DateTime    @default(now()) @updatedAt
+  deletedAt                   DateTime?
+
+  @@index([role])
+  @@index([status])
+  @@index([deletedAt])
+  @@index([createdAt])
+  @@index([passwordResetTokenHash])
+  @@index([gymId])
+  @@index([gymUnitId])
+  @@index([role, gymUnitId])
+}
+
+model Gym {
+  id        String    @id @default(cuid())
+  name      String
+  legalName String?
+  document  String?   @unique
+  email     String?
+  phone     String?
+  status    GymStatus @default(ACTIVE)
+  units     GymUnit[]
+  users     User[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @default(now()) @updatedAt
+  deletedAt DateTime?
+
+  @@index([status])
+  @@index([deletedAt])
+  @@index([createdAt])
+}
+
+model GymUnit {
+  id           String        @id @default(cuid())
+  gymId        String
+  gym          Gym           @relation(fields: [gymId], references: [id])
+  qrCodeToken  String        @unique
+  name         String
+  addressLine  String?
+  number       String?
+  complement   String?
+  neighborhood String?
+  city         String?
+  state        String?
+  zipCode      String?
+  latitude     Decimal?
+  longitude    Decimal?
+  status       GymUnitStatus @default(ACTIVE)
+  users        User[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @default(now()) @updatedAt
+  deletedAt    DateTime?
+
+  @@unique([gymId, name])
+  @@unique([id, gymId])
+  @@index([gymId])
+  @@index([status])
+  @@index([deletedAt])
+  @@index([city, state])
+}
+
+model Profile {
+  id                    String            @id @default(cuid())
+  userId                String            @unique
+  user                  User              @relation(fields: [userId], references: [id])
+  birthDate             DateTime          @db.Date
+  gender                ProfileGender
+  sexualOrientation     SexualOrientation
+  appGoal               AppGoal
+  trainingLevel         TrainingLevel
+  availablePeriods      AvailablePeriod[]
+  preferredModalities   WorkoutModality[]
+  workoutSplit          WorkoutSplit
+  profilePhotoUrl       String?
+  isComplete            Boolean           @default(false)
+  bio                   String?
+  showSexualOrientation Boolean           @default(false)
+  showAvailablePeriods  Boolean           @default(false)
+  createdAt             DateTime          @default(now())
+  updatedAt             DateTime          @default(now()) @updatedAt
+  deletedAt             DateTime?
+
+  @@index([deletedAt])
+  @@index([createdAt])
+  @@index([isComplete])
+}
+
+model Like {
+  id            String    @id @default(cuid())
+  likedByUserId String
+  likedUserId   String
+  likedByUser   User      @relation("LikesSent", fields: [likedByUserId], references: [id])
+  likedUser     User      @relation("LikesReceived", fields: [likedUserId], references: [id])
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @default(now()) @updatedAt
+  deletedAt     DateTime?
+
+  @@unique([likedByUserId, likedUserId])
+  @@index([likedByUserId])
+  @@index([likedUserId])
+  @@index([createdAt])
+  @@index([deletedAt])
+}
+
+model Rejection {
+  id               String    @id @default(cuid())
+  rejectedByUserId String
+  rejectedUserId   String
+  rejectedByUser   User      @relation("RejectionsSent", fields: [rejectedByUserId], references: [id])
+  rejectedUser     User      @relation("RejectionsReceived", fields: [rejectedUserId], references: [id])
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @default(now()) @updatedAt
+  deletedAt        DateTime?
+
+  @@unique([rejectedByUserId, rejectedUserId])
+  @@index([rejectedByUserId])
+  @@index([rejectedUserId])
+  @@index([createdAt])
+  @@index([deletedAt])
+}
+
+model Block {
+  id              String   @id @default(cuid())
+  blockedByUserId String
+  blockedUserId   String
+  blockedByUser   User     @relation("BlocksSent", fields: [blockedByUserId], references: [id])
+  blockedUser     User     @relation("BlocksReceived", fields: [blockedUserId], references: [id])
+  reason          String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @default(now()) @updatedAt
+  deletedAt       DateTime?
+
+  @@unique([blockedByUserId, blockedUserId])
+  @@index([blockedByUserId])
+  @@index([blockedUserId])
+  @@index([createdAt])
+  @@index([deletedAt])
+}
+
+model Match {
+  id           String        @id @default(cuid())
+  userAId      String
+  userBId      String
+  userA        User          @relation("MatchesAsUserA", fields: [userAId], references: [id])
+  userB        User          @relation("MatchesAsUserB", fields: [userBId], references: [id])
+  conversation Conversation?
+  status       MatchStatus   @default(ACTIVE)
+  expiresAt    DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @default(now()) @updatedAt
+  deletedAt    DateTime?
+
+  @@unique([userAId, userBId])
+  @@index([userAId])
+  @@index([userBId])
+  @@index([status])
+  @@index([expiresAt])
+  @@index([createdAt])
+  @@index([deletedAt])
+}
+
+model Conversation {
+  id        String    @id @default(cuid())
+  matchId   String    @unique
+  match     Match     @relation(fields: [matchId], references: [id])
+  messages  Message[]
+  reports   Report[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @default(now()) @updatedAt
+
+  @@index([createdAt])
+}
+
+model Message {
+  id             String        @id @default(cuid())
+  conversationId String
+  conversation   Conversation  @relation(fields: [conversationId], references: [id])
+  senderId       String
+  sender         User          @relation("SentMessages", fields: [senderId], references: [id])
+  reports        Report[]
+  type           MessageType   @default(TEXT)
+  status         MessageStatus @default(SENT)
+  content        String?
+  mediaReference String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @default(now()) @updatedAt
+
+  @@index([conversationId, createdAt])
+  @@index([senderId])
+  @@index([status])
+  @@index([type])
+  @@index([createdAt])
+}
+
+model Report {
+  id             String       @id @default(cuid())
+  reporterUserId String
+  reportedUserId String
+  reporterUser   User         @relation("ReportsSent", fields: [reporterUserId], references: [id])
+  reportedUser   User         @relation("ReportsReceived", fields: [reportedUserId], references: [id])
+  type           ReportType
+  reason         ReportReason
+  description    String?
+  status         ReportStatus @default(OPEN)
+  isUrgent       Boolean      @default(false)
+  messageId      String?
+  message        Message?     @relation(fields: [messageId], references: [id])
+  conversationId String?
+  conversation   Conversation? @relation(fields: [conversationId], references: [id])
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @default(now()) @updatedAt
+  deletedAt      DateTime?
+
+  @@index([reporterUserId])
+  @@index([reportedUserId])
+  @@index([type])
+  @@index([reason])
+  @@index([status])
+  @@index([isUrgent])
+  @@index([messageId])
+  @@index([conversationId])
+  @@index([createdAt])
+  @@index([deletedAt])
+}

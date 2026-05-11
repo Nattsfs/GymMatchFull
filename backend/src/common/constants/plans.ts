@@ -1,0 +1,1 @@
+export const FREE_PLAN_ACTIVE_MATCH_LIMIT = 5;

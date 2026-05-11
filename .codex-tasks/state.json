@@ -1,0 +1,580 @@
+{
+  "tasks": {
+    "001-create-student-profile-endpoint.md": {
+      "fileName": "001-create-student-profile-endpoint.md",
+      "status": "done",
+      "startedAt": "2026-05-10T18:16:01.093Z",
+      "finishedAt": "2026-05-10T18:28:13.378Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/001-create-student-profile-endpoint.2026-05-10T18-16-01-091Z.log"
+    },
+    "001-example-task.md": {
+      "fileName": "001-example-task.md",
+      "status": "failed",
+      "startedAt": "2026-05-10T18:28:13.383Z",
+      "finishedAt": "2026-05-10T18:30:23.030Z",
+      "errorMessage": "Falha lógica detectada na saída do Codex. Padrão encontrado: \"Bloqueio de ambiente\".",
+      "lastLogFile": ".codex-tasks/logs/001-example-task.2026-05-10T18-28-13-382Z.log"
+    },
+    "002-edit-student-profile-endpoint.md": {
+      "fileName": "002-edit-student-profile-endpoint.md",
+      "status": "done",
+      "startedAt": "2026-05-10T18:38:25.303Z",
+      "finishedAt": "2026-05-10T18:46:28.797Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/002-edit-student-profile-endpoint.2026-05-10T18-38-25-300Z.log"
+    },
+    "003-profile-completeness-status.md": {
+      "fileName": "003-profile-completeness-status.md",
+      "status": "done",
+      "startedAt": "2026-05-10T18:46:28.800Z",
+      "finishedAt": "2026-05-10T18:54:39.799Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/003-profile-completeness-status.2026-05-10T18-46-28-799Z.log"
+    },
+    "004-profile-photo-upload.md": {
+      "fileName": "004-profile-photo-upload.md",
+      "status": "done",
+      "startedAt": "2026-05-10T18:54:39.801Z",
+      "finishedAt": "2026-05-10T19:06:14.137Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/004-profile-photo-upload.2026-05-10T18-54-39-800Z.log"
+    },
+    "005-public-profile-serializer.md": {
+      "fileName": "005-public-profile-serializer.md",
+      "status": "done",
+      "startedAt": "2026-05-10T19:08:39.338Z",
+      "finishedAt": "2026-05-10T19:13:48.778Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/005-public-profile-serializer.2026-05-10T19-08-39-336Z.log"
+    },
+    "006-discovery-eligible-profiles.md": {
+      "fileName": "006-discovery-eligible-profiles.md",
+      "status": "done",
+      "startedAt": "2026-05-10T19:13:48.781Z",
+      "finishedAt": "2026-05-10T19:23:28.637Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/006-discovery-eligible-profiles.2026-05-10T19-13-48-780Z.log"
+    },
+    "007-discovery-status-and-block-filters.md": {
+      "fileName": "007-discovery-status-and-block-filters.md",
+      "status": "done",
+      "startedAt": "2026-05-10T19:23:28.638Z",
+      "finishedAt": "2026-05-10T19:27:46.188Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/007-discovery-status-and-block-filters.2026-05-10T19-23-28-637Z.log"
+    },
+    "008-discovery-app-goal-filter.md": {
+      "fileName": "008-discovery-app-goal-filter.md",
+      "status": "done",
+      "startedAt": "2026-05-10T19:27:46.189Z",
+      "finishedAt": "2026-05-10T19:33:14.812Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/008-discovery-app-goal-filter.2026-05-10T19-27-46-188Z.log"
+    },
+    "009-discovery-pagination.md": {
+      "fileName": "009-discovery-pagination.md",
+      "status": "done",
+      "startedAt": "2026-05-10T19:33:14.813Z",
+      "finishedAt": "2026-05-10T19:42:08.829Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/009-discovery-pagination.2026-05-10T19-33-14-812Z.log"
+    },
+    "010-create-like-model.md": {
+      "fileName": "010-create-like-model.md",
+      "status": "done",
+      "startedAt": "2026-05-10T19:42:08.831Z",
+      "finishedAt": "2026-05-10T19:49:56.395Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/010-create-like-model.2026-05-10T19-42-08-830Z.log"
+    },
+    "011-like-profile-endpoint.md": {
+      "fileName": "011-like-profile-endpoint.md",
+      "status": "done",
+      "startedAt": "2026-05-10T19:49:56.396Z",
+      "finishedAt": "2026-05-10T20:00:56.063Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/011-like-profile-endpoint.2026-05-10T19-49-56-395Z.log"
+    },
+    "012-create-rejection-model.md": {
+      "fileName": "012-create-rejection-model.md",
+      "status": "done",
+      "startedAt": "2026-05-10T20:00:56.064Z",
+      "finishedAt": "2026-05-10T20:06:19.727Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/012-create-rejection-model.2026-05-10T20-00-56-063Z.log"
+    },
+    "013-reject-profile-endpoint.md": {
+      "fileName": "013-reject-profile-endpoint.md",
+      "status": "done",
+      "startedAt": "2026-05-10T20:06:19.729Z",
+      "finishedAt": "2026-05-10T20:16:21.340Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/013-reject-profile-endpoint.2026-05-10T20-06-19-728Z.log"
+    },
+    "014-create-match-model.md": {
+      "fileName": "014-create-match-model.md",
+      "status": "done",
+      "startedAt": "2026-05-10T20:16:21.341Z",
+      "finishedAt": "2026-05-10T20:21:27.830Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/014-create-match-model.2026-05-10T20-16-21-341Z.log"
+    },
+    "015-auto-create-match-on-mutual-like.md": {
+      "fileName": "015-auto-create-match-on-mutual-like.md",
+      "status": "done",
+      "startedAt": "2026-05-10T20:21:27.832Z",
+      "finishedAt": "2026-05-10T20:29:16.260Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/015-auto-create-match-on-mutual-like.2026-05-10T20-21-27-831Z.log"
+    },
+    "016-list-my-matches-endpoint.md": {
+      "fileName": "016-list-my-matches-endpoint.md",
+      "status": "done",
+      "startedAt": "2026-05-10T20:29:16.261Z",
+      "finishedAt": "2026-05-10T20:41:07.446Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/016-list-my-matches-endpoint.2026-05-10T20-29-16-260Z.log"
+    },
+    "017-free-plan-active-match-limit.md": {
+      "fileName": "017-free-plan-active-match-limit.md",
+      "status": "done",
+      "startedAt": "2026-05-10T20:41:07.451Z",
+      "finishedAt": "2026-05-10T20:48:05.575Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/017-free-plan-active-match-limit.2026-05-10T20-41-07-450Z.log"
+    },
+    "018-create-chat-conversation-message-models.md": {
+      "fileName": "018-create-chat-conversation-message-models.md",
+      "status": "done",
+      "startedAt": "2026-05-10T20:52:27.737Z",
+      "finishedAt": "2026-05-10T21:03:24.325Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/018-create-chat-conversation-message-models.2026-05-10T20-52-27-735Z.log"
+    },
+    "019-create-conversation-after-match.md": {
+      "fileName": "019-create-conversation-after-match.md",
+      "status": "done",
+      "startedAt": "2026-05-10T22:46:51.266Z",
+      "finishedAt": "2026-05-10T23:14:53.000Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/019-create-conversation-after-match.2026-05-10T22-46-51-265Z.log"
+    },
+    "020-send-text-message-endpoint.md": {
+      "fileName": "020-send-text-message-endpoint.md",
+      "status": "done",
+      "startedAt": "2026-05-10T21:20:51.293Z",
+      "finishedAt": "2026-05-10T21:28:55.661Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/020-send-text-message-endpoint.2026-05-10T21-20-51-292Z.log"
+    },
+    "021-list-conversation-messages.md": {
+      "fileName": "021-list-conversation-messages.md",
+      "status": "done",
+      "startedAt": "2026-05-10T21:28:55.664Z",
+      "finishedAt": "2026-05-10T21:37:49.117Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/021-list-conversation-messages.2026-05-10T21-28-55-663Z.log"
+    },
+    "022-soft-delete-message.md": {
+      "fileName": "022-soft-delete-message.md",
+      "status": "done",
+      "startedAt": "2026-05-10T21:37:49.118Z",
+      "finishedAt": "2026-05-10T21:43:08.125Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/022-soft-delete-message.2026-05-10T21-37-49-118Z.log"
+    },
+    "023-send-audio-message.md": {
+      "fileName": "023-send-audio-message.md",
+      "status": "done",
+      "startedAt": "2026-05-10T21:43:08.126Z",
+      "finishedAt": "2026-05-10T21:53:59.532Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/023-send-audio-message.2026-05-10T21-43-08-126Z.log"
+    },
+    "024-send-premium-image-message.md": {
+      "fileName": "024-send-premium-image-message.md",
+      "status": "done",
+      "startedAt": "2026-05-10T21:53:59.534Z",
+      "finishedAt": "2026-05-10T22:02:10.707Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/024-send-premium-image-message.2026-05-10T21-53-59-533Z.log"
+    },
+    "025-chat-websocket-new-messages.md": {
+      "fileName": "025-chat-websocket-new-messages.md",
+      "status": "done",
+      "startedAt": "2026-05-10T22:02:10.708Z",
+      "finishedAt": "2026-05-10T22:13:37.460Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/025-chat-websocket-new-messages.2026-05-10T22-02-10-708Z.log"
+    },
+    "026-create-block-model.md": {
+      "fileName": "026-create-block-model.md",
+      "status": "done",
+      "startedAt": "2026-05-10T22:13:37.463Z",
+      "finishedAt": "2026-05-10T22:19:37.378Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/026-create-block-model.2026-05-10T22-13-37-462Z.log"
+    },
+    "027-block-user-endpoint.md": {
+      "fileName": "027-block-user-endpoint.md",
+      "status": "done",
+      "startedAt": "2026-05-10T22:19:37.379Z",
+      "finishedAt": "2026-05-10T22:32:13.674Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/027-block-user-endpoint.2026-05-10T22-19-37-379Z.log"
+    },
+    "028-create-report-model.md": {
+      "fileName": "028-create-report-model.md",
+      "status": "done",
+      "startedAt": "2026-05-10T23:16:42.987Z",
+      "finishedAt": "2026-05-10T23:26:00.761Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/028-create-report-model.2026-05-10T23-16-42-984Z.log"
+    },
+    "029-report-user-endpoint.md": {
+      "fileName": "029-report-user-endpoint.md",
+      "status": "done",
+      "startedAt": "2026-05-10T23:26:00.764Z",
+      "finishedAt": "2026-05-10T23:38:16.145Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/029-report-user-endpoint.2026-05-10T23-26-00-764Z.log"
+    },
+    "045-mobile-profile-photo-upload.md": {
+      "fileName": "045-mobile-profile-photo-upload.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "046-mobile-discovery-cards.md": {
+      "fileName": "046-mobile-discovery-cards.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "047-mobile-like-reject-actions.md": {
+      "fileName": "047-mobile-like-reject-actions.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "048-mobile-matches-list.md": {
+      "fileName": "048-mobile-matches-list.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "049-mobile-chat-screen.md": {
+      "fileName": "049-mobile-chat-screen.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "050-mobile-chat-websocket.md": {
+      "fileName": "050-mobile-chat-websocket.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "051-mobile-report-block-flow.md": {
+      "fileName": "051-mobile-report-block-flow.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "052-create-plan-model.md": {
+      "fileName": "052-create-plan-model.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "053-daily-like-limit-by-plan.md": {
+      "fileName": "053-daily-like-limit-by-plan.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "054-premium-undo-like.md": {
+      "fileName": "054-premium-undo-like.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "055-premium-undo-match.md": {
+      "fileName": "055-premium-undo-match.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "056-stripe-test-integration.md": {
+      "fileName": "056-stripe-test-integration.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "057-create-notification-model.md": {
+      "fileName": "057-create-notification-model.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "058-notifications-for-match-and-messages.md": {
+      "fileName": "058-notifications-for-match-and-messages.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "059-admin-announcements.md": {
+      "fileName": "059-admin-announcements.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "060-support-ticket-flow.md": {
+      "fileName": "060-support-ticket-flow.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "061-create-audit-logs.md": {
+      "fileName": "061-create-audit-logs.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "062-admin-metrics-backend.md": {
+      "fileName": "062-admin-metrics-backend.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "063-export-admin-reports-excel.md": {
+      "fileName": "063-export-admin-reports-excel.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "064-admin-reports-export-ui.md": {
+      "fileName": "064-admin-reports-export-ui.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "065-standardize-api-errors.md": {
+      "fileName": "065-standardize-api-errors.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "066-structured-backend-logs.md": {
+      "fileName": "066-structured-backend-logs.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "067-backend-e2e-main-flows.md": {
+      "fileName": "067-backend-e2e-main-flows.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "068-render-backend-deploy-config.md": {
+      "fileName": "068-render-backend-deploy-config.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "069-vercel-admin-deploy-config.md": {
+      "fileName": "069-vercel-admin-deploy-config.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "070-mobile-build-config.md": {
+      "fileName": "070-mobile-build-config.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "001-test-runner.md": {
+      "fileName": "001-test-runner.md",
+      "status": "done",
+      "startedAt": "2026-05-10T18:10:44.442Z",
+      "finishedAt": "2026-05-10T18:11:37.223Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/001-test-runner.2026-05-10T18-10-44-440Z.log"
+    },
+    "030-report-message-endpoint.md": {
+      "fileName": "030-report-message-endpoint.md",
+      "status": "done",
+      "startedAt": "2026-05-10T23:38:16.147Z",
+      "finishedAt": "2026-05-10T23:45:33.493Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/030-report-message-endpoint.2026-05-10T23-38-16-146Z.log"
+    },
+    "031-admin-report-actions.md": {
+      "fileName": "031-admin-report-actions.md",
+      "status": "done",
+      "startedAt": "2026-05-10T23:45:33.494Z",
+      "finishedAt": "2026-05-11T00:00:38.248Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/031-admin-report-actions.2026-05-10T23-45-33-494Z.log"
+    },
+    "032-setup-admin-web-app.md": {
+      "fileName": "032-setup-admin-web-app.md",
+      "status": "done",
+      "startedAt": "2026-05-11T00:00:38.248Z",
+      "finishedAt": "2026-05-11T00:37:19.000Z",
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/032-setup-admin-web-app.2026-05-11T00-00-38-248Z.log"
+    },
+    "033-admin-login-integration.md": {
+      "fileName": "033-admin-login-integration.md",
+      "status": "failed",
+      "startedAt": "2026-05-11T00:41:56.623Z",
+      "finishedAt": "2026-05-11T00:52:03.394Z",
+      "errorMessage": "Falha lógica detectada na saída do Codex. Codex informou que não conseguiu acessar o shell.",
+      "lastLogFile": ".codex-tasks/logs/033-admin-login-integration.2026-05-11T00-41-56-622Z.log"
+    },
+    "034-admin-dashboard-metrics.md": {
+      "fileName": "034-admin-dashboard-metrics.md",
+      "status": "failed",
+      "startedAt": "2026-05-11T01:39:27.837Z",
+      "finishedAt": "2026-05-11T01:48:54.516Z",
+      "errorMessage": "Falha lógica detectada na saída do Codex. Codex informou que não conseguiu acessar o shell.",
+      "lastLogFile": ".codex-tasks/logs/034-admin-dashboard-metrics.2026-05-11T01-39-27-836Z.log"
+    },
+    "035-admin-users-list.md": {
+      "fileName": "035-admin-users-list.md",
+      "status": "failed",
+      "startedAt": "2026-05-11T01:56:49.455Z",
+      "finishedAt": "2026-05-11T02:11:56.269Z",
+      "errorMessage": "Falha lógica detectada na saída do Codex. Codex informou que não conseguiu acessar o shell.",
+      "lastLogFile": ".codex-tasks/logs/035-admin-users-list.2026-05-11T01-56-49-454Z.log"
+    },
+    "036-admin-user-suspend-ban.md": {
+      "fileName": "036-admin-user-suspend-ban.md",
+      "status": "running",
+      "startedAt": "2026-05-11T02:12:53.157Z",
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": ".codex-tasks/logs/036-admin-user-suspend-ban.2026-05-11T02-12-53-155Z.log"
+    },
+    "037-admin-gyms-units-ui.md": {
+      "fileName": "037-admin-gyms-units-ui.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "038-admin-reports-ui.md": {
+      "fileName": "038-admin-reports-ui.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "039-admin-reported-conversation-view.md": {
+      "fileName": "039-admin-reported-conversation-view.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "040-setup-mobile-app.md": {
+      "fileName": "040-setup-mobile-app.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "041-mobile-login-flow.md": {
+      "fileName": "041-mobile-login-flow.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "042-mobile-register-qr-code.md": {
+      "fileName": "042-mobile-register-qr-code.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "043-mobile-basic-register-flow.md": {
+      "fileName": "043-mobile-basic-register-flow.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    },
+    "044-mobile-profile-forms.md": {
+      "fileName": "044-mobile-profile-forms.md",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null,
+      "errorMessage": null,
+      "lastLogFile": null
+    }
+  }
+}

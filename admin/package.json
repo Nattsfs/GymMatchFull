@@ -1,0 +1,23 @@
+{
+  "name": "@gymmatch/admin",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3001",
+    "build": "next build",
+    "start": "next start --port 3001",
+    "lint": "pnpm exec eslint . --ignore-pattern '.next/**'",
+    "typecheck": "pnpm exec tsc --project tsconfig.json --noEmit",
+    "test": "pnpm exec vitest run"
+  },
+  "dependencies": {
+    "next": "^16.2.6",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.40",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3"
+  }
+}
